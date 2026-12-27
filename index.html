@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="HOPA ElMasry - مطور ويب ومبرمج Python. أستكشف الأفكار وأحوّلها إلى تجارب رقمية.">
+  <title>HOPA | هوبا المصري</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <section class="gate-screen" id="gateScreen" aria-label="تجربة الدخول">
+    <div class="gate-grid"></div>
+    <div class="gate-card gate-card-wide">
+      <div class="gate-brand">HOPA<span>.</span><small>UNAUTHORIZED? JUST KIDDING.</small></div>
+      <div class="gate-chip"><i></i> LIVE SYSTEM SIMULATION</div>
+      <div id="terminalIntro" class="terminal-intro">
+        <p class="terminal-line">INITIALIZING HOPA GATEWAY...</p>
+        <p class="terminal-line">CHECKING CONNECTION <span class="terminal-ok">[SIMULATED]</span></p>
+        <p class="terminal-line">VISITOR DETECTED <span class="terminal-warn">[WAITING FOR ID]</span></p>
+        <h1>مين <span>الداخل؟</span></h1>
+        <p class="gate-desc">اكتب اسمك أو أي اسم تحب يظهر على الشاشة. وبعدها جهّز نفسك، عندك لعبة صغيرة لازم تعدّيها عشان تفتح البوابة.</p>
+        <form id="visitorForm" class="visitor-form">
+          <label for="visitorName">IDENTITY / الاسم</label>
+          <div class="visitor-input-row"><input id="visitorName" maxlength="22" autocomplete="nickname" placeholder="اكتب اسمك هنا..." required><button class="gate-start" type="submit">ابدأ الفحص ↙</button></div>
+        </form>
+        <p class="privacy-note">محاكاة للترفيه فقط. الاسم بيظهر في جلستك الحالية ومش بيتبعت أو بيتخزن.</p>
+      </div>
+      <div id="scanStage" class="scan-stage" hidden>
+        <div class="scan-ring"><span>H</span></div>
+        <p class="scan-title">IDENTITY RECOGNIZED</p>
+        <h2 id="recognizedName">GUEST</h2>
+        <div class="terminal-log" id="terminalLog"></div>
+      </div>
+      <div id="gameStage" class="game-stage" hidden>
+        <div class="player-welcome"><span class="gate-kicker">WELCOME, VISITOR</span><h2 id="gameVisitorName">GUEST</h2><p id="gameInstructions">اجمع شحنات الطاقة وتجنب نقاط الفيروس. كل مرحلة أصعب من اللي قبلها.</p></div>
+        <div class="game-hud"><span>LEVEL <b id="gameLevel">01 / 03</b></span><span>DATA <b id="gameScore">00 / 05</b></span><span>TIME <b id="gameTime">40</b></span><span>REWARD <b id="gameReward">0 XP</b></span><button id="pauseGame" class="pause-game" type="button">إيقاف مؤقت</button></div>
+        <div class="game-board-wrap"><canvas id="gameCanvas" width="540" height="360" aria-label="لعبة جمع الطاقة وتجنب الفيروسات"></canvas></div>
+        <div class="game-controls" aria-label="أزرار الحركة"><button data-dir="up" type="button">↑</button><div><button data-dir="left" type="button">←</button><button data-dir="down" type="button">↓</button><button data-dir="right" type="button">→</button></div></div>
+        <p class="game-hint">استخدم الأسهم أو WASD، وعلى الموبايل استخدم أزرار الحركة.</p>
+        <div id="gameResult" class="game-result" hidden></div>
+      </div>
+      <div class="gate-record" id="gateRecord"><span>PERSONAL BEST</span><b id="bestXp">0 XP</b><small id="gamesPlayed">0 RUNS COMPLETED</small></div>
+      <div class="gate-foot"><span>HOPA // VISITOR EXPERIENCE</span><span>SECURITY EFFECTS ARE SIMULATED</span></div>
+    </div>
+  </section>
+  <div class="scanlines" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="HOPA home">HOPA<span>.</span></a>
+    <nav id="nav">
+      <a href="#about">من أنا</a><a href="#skills">مهاراتي</a><a href="#projects">مشاريعي</a><a href="#services">خدماتي</a><a href="#contact">تواصل</a>
+    </nav>
+    <div class="top-actions">
+      <button class="command-btn" id="commandOpen" type="button" aria-label="فتح البحث السريع">⌕ <span>CTRL K</span></button>
+      <button class="lang-btn" id="langToggle" type="button">EN</button>
+      <button class="menu-btn" id="menuToggle" aria-label="فتح القائمة" type="button">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-grid"></div>
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><i></i><span data-ar="النظام يعمل • القاهرة، مصر" data-en="SYSTEM ONLINE • CAIRO, EGYPT">النظام يعمل • القاهرة، مصر</span></p>
+        <p class="intro" data-ar="أهلاً بك في عالمي الرقمي" data-en="WELCOME TO MY DIGITAL WORLD">أهلاً بك في عالمي الرقمي</p>
+        <h1><span class="glitch" data-text="HOPA">HOPA</span><small>ELMASRY</small></h1>
+        <h2 data-ar="مطور ويب | مبرمج Python | صانع تجارب رقمية" data-en="WEB DEVELOPER | PYTHON PROGRAMMER | DIGITAL CREATOR">مطور ويب | مبرمج Python | صانع تجارب رقمية</h2>
+        <p class="hero-description" data-ar="أحب تحويل الأفكار إلى منتجات رقمية واضحة، سريعة، وممتعة في الاستخدام. أتعلم باستمرار وأبني مشروعات تثبت ما أستطيع فعله." data-en="I turn ideas into clear, fast, and engaging digital experiences. I keep learning and building projects that demonstrate what I can do.">أحب تحويل الأفكار إلى منتجات رقمية واضحة، سريعة، وممتعة في الاستخدام. أتعلم باستمرار وأبني مشروعات تثبت ما أستطيع فعله.</p>
+        <div class="hero-buttons">
+          <a class="btn btn-primary" href="#projects" data-ar="استكشف أعمالي ↙" data-en="EXPLORE MY WORK ↙">استكشف أعمالي ↙</a>
+          <a class="btn btn-ghost" href="#contact" data-ar="تواصل معي" data-en="CONTACT ME">تواصل معي</a>
+        </div>
+        <div class="hero-status"><span class="pulse"></span><span data-ar="متاح لمناقشة مشاريع جديدة" data-en="OPEN TO DISCUSS NEW PROJECTS">متاح لمناقشة مشاريع جديدة</span></div>
+      </div>
+      <div class="hero-art reveal" aria-label="تصميم تقني تجريدي">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="core"><span>H</span><b>HOPA</b><small>CREATIVE SYSTEM</small></div>
+        <div class="float-tag tag-top">HTML <strong>ADVANCED</strong></div>
+        <div class="float-tag tag-side">PYTHON <strong>ADVANCED</strong></div>
+        <div class="float-tag tag-bottom">BUILD / CREATE / REPEAT</div>
+        <div class="crosshair c1">+</div><div class="crosshair c2">+</div>
+      </div>
+      <div class="scroll-hint">SCROLL TO EXPLORE <span>↓</span></div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="section-heading reveal"><span class="section-index">01 / ABOUT</span><h2 data-ar="من أنا؟" data-en="WHO AM I?">من أنا؟</h2><p data-ar="فضول تقني، وعقل يحب البناء." data-en="TECH CURIOSITY. A BUILDER'S MIND.">فضول تقني، وعقل يحب البناء.</p></div>
+      <div class="about-panel reveal">
+        <div class="about-mark">H<span>.</span></div>
+        <div><p class="kicker">THE PERSON BEHIND THE SCREEN</p><h3 data-ar="أنا هوبا المصري" data-en="I'M HOPA ELMASRY">أنا هوبا المصري</h3>
+          <p data-ar="مهتم بتطوير الويب والبرمجة، وأستمتع ببناء مواقع تجمع بين الشكل المميز والتجربة السلسة. أركز على تطوير مهاراتي في HTML وCSS وJavaScript وPython، وأحوّل كل فكرة جديدة إلى فرصة للتعلم والتنفيذ." data-en="I'm passionate about web development and programming. I enjoy building websites that combine distinctive visuals with smooth experiences. I focus on HTML, CSS, JavaScript, and Python, turning every new idea into an opportunity to learn and build.">مهتم بتطوير الويب والبرمجة، وأستمتع ببناء مواقع تجمع بين الشكل المميز والتجربة السلسة. أركز على تطوير مهاراتي في HTML وCSS وJavaScript وPython، وأحوّل كل فكرة جديدة إلى فرصة للتعلم والتنفيذ.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section skills" id="skills">
+      <div class="section-heading reveal"><span class="section-index">02 / SKILLS</span><h2 data-ar="المهارات التقنية" data-en="TECH STACK">المهارات التقنية</h2><p data-ar="المهارات التي أعمل على تطويرها وتطبيقها." data-en="TOOLS I USE AND KEEP IMPROVING.">المهارات التي أعمل على تطويرها وتطبيقها.</p></div>
+      <div class="skill-grid">
+        <article class="skill-card reveal"><div class="skill-top"><span>01</span><b>HTML</b><em>ADVANCED</em></div><div class="meter"><i style="width:88%"></i></div><p data-ar="بناء صفحات منظمة ودلالية." data-en="Semantic, structured page building.">بناء صفحات منظمة ودلالية.</p></article>
+        <article class="skill-card reveal"><div class="skill-top"><span>02</span><b>CSS</b><em>INTERMEDIATE</em></div><div class="meter"><i style="width:68%"></i></div><p data-ar="تنسيق الواجهات والتصميم المتجاوب." data-en="Responsive layouts and visual styling.">تنسيق الواجهات والتصميم المتجاوب.</p></article>
+        <article class="skill-card reveal"><div class="skill-top"><span>03</span><b>JavaScript</b><em>INTERMEDIATE</em></div><div class="meter"><i style="width:68%"></i></div><p data-ar="إضافة التفاعل والمنطق للواجهات." data-en="Interactive interfaces and functionality.">إضافة التفاعل والمنطق للواجهات.</p></article>
+        <article class="skill-card reveal"><div class="skill-top"><span>04</span><b>Python</b><em>ADVANCED</em></div><div class="meter"><i style="width:88%"></i></div><p data-ar="البرمجة والأتمتة وحل المشكلات." data-en="Programming, automation, and problem solving.">البرمجة والأتمتة وحل المشكلات.</p></article>
+      </div>
+      <p class="note" data-ar="مستويات المهارات معروضة وفق التقييم الذاتي الحالي ويمكن تعديلها لاحقاً." data-en="Skill levels reflect the current self-assessment and can be updated anytime.">مستويات المهارات معروضة وفق التقييم الذاتي الحالي ويمكن تعديلها لاحقاً.</p>
+    </section>
+
+    <section class="section projects" id="projects">
+      <div class="section-heading reveal"><span class="section-index">03 / SELECTED WORK</span><h2 data-ar="مشاريعي" data-en="FEATURED PROJECTS">مشاريعي</h2><p data-ar="كل مشروع بداية لفكرة أكبر." data-en="EVERY PROJECT STARTS WITH AN IDEA.">كل مشروع بداية لفكرة أكبر.</p></div>
+      <div class="project-tools reveal"><label for="projectSearch">ابحث في المشاريع</label><input id="projectSearch" type="search" placeholder="اكتب اسم المشروع أو التقنية..."><span id="projectCount">3 مشاريع</span></div>
+      <div class="project-grid interactive-projects">
+        <button class="project-card project-open reveal" type="button" data-project="birthday"><div class="project-visual birthday"><span>01 / CASE FILE</span><b>CELEBRATE<br>THE MOMENT</b><i>✦</i></div><div class="project-info"><div><h3>موقع مفاجأة تفاعلي</h3><p>تجربة شخصية تجمع الرسائل والوسائط واللمسات التفاعلية.</p></div><span class="project-status">OPEN FILE ↗</span></div></button>
+        <button class="project-card project-open reveal" type="button" data-project="hopa"><div class="project-visual future"><span>02 / LIVE SYSTEM</span><b>HOPA<br>EXPERIENCE</b><i>⌘</i></div><div class="project-info"><div><h3>تجربة HOPA الرقمية</h3><p>موقع شخصي بتجربة دخول ولعبة وأسرار مخفية.</p></div><span class="project-status">OPEN FILE ↗</span></div></button>
+        <button class="project-card project-open reveal" type="button" data-project="python"><div class="project-visual code-project"><span>03 / NEXT BUILD</span><b>PYTHON<br>LAB</b><i>⌘</i></div><div class="project-info"><div><h3>معمل Python</h3><p>مساحة للمشروعات والأدوات البرمجية القادمة.</p></div><span class="project-status">OPEN FILE ↗</span></div></button>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="section-heading reveal"><span class="section-index">04 / WHAT I DO</span><h2 data-ar="ماذا أقدم؟" data-en="WHAT I CAN BUILD">ماذا أقدم؟</h2><p data-ar="حلول رقمية تبدأ من احتياجك." data-en="DIGITAL SOLUTIONS BUILT AROUND YOUR NEEDS.">حلول رقمية تبدأ من احتياجك.</p></div>
+      <div class="service-list">
+        <div class="service reveal"><span>01</span><h3 data-ar="مواقع شخصية وتعريفية" data-en="PERSONAL WEBSITES">مواقع شخصية وتعريفية</h3><b>↗</b></div>
+        <div class="service reveal"><span>02</span><h3 data-ar="صفحات هبوط" data-en="LANDING PAGES">صفحات هبوط</h3><b>↗</b></div>
+        <div class="service reveal"><span>03</span><h3 data-ar="واجهات ويب متجاوبة" data-en="RESPONSIVE WEB UI">واجهات ويب متجاوبة</h3><b>↗</b></div>
+        <div class="service reveal"><span>04</span><h3 data-ar="أدوات وأتمتة باستخدام Python" data-en="PYTHON TOOLS & AUTOMATION">أدوات وأتمتة باستخدام Python</h3><b>↗</b></div>
+      </div>
+      <p class="note" data-ar="الخدمات المعروضة تمثل مجالات اهتمام وقدرات، ويتم الاتفاق على نطاق كل مشروع قبل البدء." data-en="Services represent areas of focus; each project's scope is agreed before work begins.">الخدمات المعروضة تمثل مجالات اهتمام وقدرات، ويتم الاتفاق على نطاق كل مشروع قبل البدء.</p>
+    </section>
+
+
+    <section class="section gratitude" id="gratitude">
+      <div class="section-heading reveal"><span class="section-index">05 / MY PEOPLE</span><h2>رسالة امتنان ❤️</h2><p>مفيش رحلة بتكمل لوحدها.</p></div>
+      <div class="gratitude-card reveal">
+        <div class="gratitude-symbol">✦</div>
+        <div>
+          <p class="kicker">TO EVERYONE WHO STOOD BY ME</p>
+          <h3>لأهلي، وأصحابي، ولكل شخص دعمني</h3>
+          <p>شكراً من قلبي لكل حد شجعني، وصدق فيا، ووقف جنبي في وقت كنت محتاج فيه كلمة حلوة أو موقف يفرق. شكراً لأهلي على السند، ولأصحابي على الجدعنة والذكريات، ولكل شخص ساعدني حتى لو بكلمة أو نصيحة أو دعوة من قلبه. يمكن مش هقدر أرد لكل واحد فضله، لكن عمري ما هنسى الدعم ده. كل خطوة بوصلها فيها جزء منكم، وربنا يجعلني دايماً عند حسن ظنكم.</p>
+          <span class="gratitude-sign">المحبة والتقدير للجميع، هوبا المصري</span><button class="gratitude-reveal" id="gratitudeReveal" type="button">افتح رسالة الامتنان الكاملة ✦</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section secret-console" id="secretConsole">
+      <div class="section-heading reveal"><span class="section-index">06 / CLASSIFIED</span><h2>فيه حاجة مستخبية هنا؟</h2><p>النظام سايبلك كام كود سري. جرّب حظك.</p></div>
+      <form id="secretForm" class="secret-form reveal"><label for="secretCode">ENTER ACCESS CODE</label><div><input id="secretCode" maxlength="24" autocomplete="off" placeholder="اكتب الكود السري..."><button type="submit">تحقق ↗</button></div><p id="secretFeedback" aria-live="polite">تلميح: اسم النظام، أو كلمة مرتبطة بالنور.</p></form>
+    </section>
+
+    <section class="section puzzle-section" id="hopaPuzzle">
+      <div class="section-heading reveal"><span class="section-index">07 / THE HOPA RIDDLE</span><h2>لغز HOPA السري 🧩</h2><p>مش كل الأسرار بتتفتح بمفتاح... حل اللغز واكتشف الرسالة المخفية.</p></div>
+      <div class="puzzle-card reveal">
+        <div class="puzzle-mark">?</div>
+        <div class="puzzle-content"><span class="puzzle-tag">MISSION // 001</span><h3>أنا موجود في كل موقع، لكن مش بتشوفني بعينك.</h3><p>بحمي البيانات، وبقف قدام محاولات الدخول غير المصرح بيها. اسمي من 8 حروف بالإنجليزي. أنا مين؟</p>
+          <form id="hopaPuzzleForm" class="puzzle-answer"><label for="hopaPuzzleInput">اكتب إجابتك</label><div><input id="hopaPuzzleInput" maxlength="24" autocomplete="off" placeholder="Your answer..."><button type="submit">افتح السر ↗</button></div></form>
+          <button type="button" class="puzzle-hint" id="puzzleHint">محتاج تلميح؟</button><p class="puzzle-feedback" id="puzzleFeedback" aria-live="polite">التلميح الأول: أنا مش برنامج واحد، أنا طبقة حماية.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section coming-section" id="comingSoon">
+      <div class="coming-top"><span class="section-index">08 / COMING SOON</span><span class="coming-live"><i></i> SOMETHING IS LOADING</span></div>
+      <div class="coming-intro"><p class="kicker">THE NEXT CHAPTER OF HOPA</p><h2>قريباً... <span>في مفاجأة كبيرة!</span></h2><p>بنجهّز لتوسيع عالم HOPA بخدمات وأفكار جديدة. تابعنا، اللي جاي مختلف.</p></div>
+      <div class="coming-services">
+        <article class="coming-service"><span>✦ 01</span><h3>Graphic Design</h3><p>تصميمات بصرية وهوية إبداعية تلفت الانتباه.</p><b>قريباً</b></article>
+        <article class="coming-service"><span>⌘ 02</span><h3>Website Security</h3><p>مراجعة إعدادات الأمان وتقوية حماية المواقع وتقليل المخاطر.</p><b>قريباً</b></article>
+        <article class="coming-service"><span>◈ 03</span><h3>Web Development</h3><p>تطوير مواقع وتجارب رقمية عصرية وسريعة.</p><b>قريباً</b></article>
+      </div>
+      <p class="coming-note">الخدمات دي قيد التجهيز، وسيتم الإعلان عن التفاصيل وموعد الإطلاق قريباً.</p>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="section-heading reveal"><span class="section-index">09 / CONNECT</span><h2 data-ar="لنبدأ فكرة جديدة" data-en="LET'S BUILD SOMETHING">لنبدأ فكرة جديدة</h2><p data-ar="عندك مشروع أو فكرة؟ ابعتلي تفاصيلها." data-en="Have a project or an idea? Send me the details.">عندك مشروع أو فكرة؟ ابعتلي تفاصيلها.</p></div>
+      <div class="contact-box reveal"><div><p class="kicker">OPEN CHANNEL</p><h3>HOPA<span>.</span></h3><p data-ar="يسعدني التواصل بخصوص المشاريع والتعاون." data-en="Reach out for projects and collaboration.">يسعدني التواصل بخصوص المشاريع والتعاون.</p>
+        <div class="dev-callout"><span class="dev-callout-icon">⌘</span><div><strong>عندك خبرة في البرمجة؟</strong><p>لو عندك خبرة في تطوير المواقع أو البرمجة وعايز تنضم أو تتعاون معايا، قدّم من خلال واتساب. ابعت نبذة عنك ومجالات خبرتك ونماذج من شغلك.</p><a class="dev-apply" href="https://wa.me/201055812750?text=%D8%A3%D9%87%D9%84%D8%A7%20%D9%87%D9%88%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D9%82%D8%AF%D9%8A%D9%85%20%D9%84%D9%84%D8%AA%D8%B9%D8%A7%D9%88%D9%86%20%D8%A7%D9%84%D8%A8%D8%B1%D9%85%D8%AC%D9%8A" target="_blank" rel="noopener noreferrer">قدّم عبر واتساب <span>↗</span></a></div></div>
+      </div>
+        <div class="contact-links">
+          <!-- استبدل الروابط التجريبية بروابط حساباتك الحقيقية -->
+          <a href="https://github.com/" target="_blank" rel="noreferrer">GITHUB <span>↗</span></a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">INSTAGRAM <span>↗</span></a>
+          <a href="https://wa.me/201055812750?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%87%D9%88%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%88%D9%86" target="_blank" rel="noopener noreferrer">WHATSAPP <span>↗</span></a>
+          <a href="mailto:hello@example.com">EMAIL <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+    <section class="section prank-section" id="systemDemo">
+      <div class="prank-card reveal">
+        <div class="prank-copy"><span class="section-index">10 / SYSTEM DEMO</span><h2>مستعد تختبر أعصابك؟</h2><p>تجربة تمثيلية قصيرة بشكل شاشة اختراق سينمائية. مفيش اختراق حقيقي ولا وصول لبياناتك أو جهازك.</p></div>
+        <button class="btn btn-primary" id="prankLaunch" type="button">شغّل مقلب الهاكر <span>↗</span></button>
+      </div>
+    </section>
+  </main>
+  <div class="prank-overlay" id="prankOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="prankTitle">
+    <div class="prank-window">
+      <div class="prank-window-bar"><span><i></i><i></i><i></i> HOPA SECURITY CONSOLE</span><button id="prankClose" type="button" aria-label="إغلاق">×</button></div>
+      <div class="prank-terminal" id="prankTerminal">
+        <p class="prank-alert">⚠ UNUSUAL ACTIVITY DETECTED</p><h2 id="prankTitle">SYSTEM BREACH SIMULATION</h2>
+        <div class="prank-progress"><span id="prankProgress"></span></div><p id="prankStatus">Initializing cinematic simulation...</p><div class="prank-log" id="prankLog"></div>
+      </div>
+      <div class="prank-reveal" id="prankReveal" hidden><div class="prank-smile">😄</div><h2>اتقفشت! ده مقلب 😂</h2><p>مفيش أي اختراق حصل. دي مجرد مؤثرات بصرية وجُمل تمثيلية للترفيه. جهازك وملفاتك وبياناتك في أمان، والموقع ماعملش أي فحص أو اتصال أمني.</p><button class="btn btn-primary" id="prankDone" type="button">كنت بهزر معاك ✦</button></div>
+    </div>
+  </div>
+
+  <dialog class="command-dialog" id="commandDialog" aria-label="البحث السريع">
+    <div class="command-head"><span>HOPA QUICK NAVIGATION</span><button id="commandClose" type="button" aria-label="إغلاق">×</button></div>
+    <input id="commandSearch" type="search" placeholder="ابحث عن قسم أو مشروع...">
+    <div id="commandResults" class="command-results">
+      <button type="button" data-target="#home"><span>الرئيسية</span><kbd>HOME</kbd></button>
+      <button type="button" data-target="#about"><span>من أنا</span><kbd>ABOUT</kbd></button>
+      <button type="button" data-target="#skills"><span>المهارات</span><kbd>SKILLS</kbd></button>
+      <button type="button" data-target="#projects"><span>المشاريع</span><kbd>WORK</kbd></button>
+      <button type="button" data-target="#services"><span>الخدمات</span><kbd>SERVICES</kbd></button>
+      <button type="button" data-target="#contact"><span>تواصل</span><kbd>CONTACT</kbd></button>
+    </div>
+    <p>استخدم Ctrl + K للفتح و Esc للإغلاق</p>
+  </dialog>
+  <dialog class="project-dialog" id="projectDialog"><button class="dialog-close" id="dialogClose" aria-label="إغلاق">×</button><p class="kicker" id="dialogCode">PROJECT / 01</p><h2 id="dialogTitle">ملف المشروع</h2><p id="dialogDescription"></p><div class="dialog-meta" id="dialogMeta"></div></dialog>
+  <section class="gratitude-cinema" id="gratitudeCinema" aria-hidden="true"><button id="gratitudeClose" class="dialog-close" aria-label="إغلاق">×</button><div class="gratitude-stars">✦　·　✧　·　✦</div><p class="kicker">A MESSAGE FROM HOPA</p><h2>إلى كل شخص كان جزء من الرحلة</h2><p>لأهلي اللي كانوا دايمًا ضهري، لأصحابي اللي شاركوني الضحكة والوقت، ولكل شخص شجعني أو دعمني أو حتى افتكرني بدعوة حلوة...</p><p>يمكن الطريق لسه طويل، ولسه فيه أحلام كتير مستنياني، لكن وجودكم فرق. كل كلمة دعم كانت دفعة، وكل موقف جميل ساب أثر. شكرًا إنكم كنتوا جزء من حكايتي.</p><strong>اللي جاي أجمل بإذن الله.</strong><span>HOPA ELMASRY</span></section>
+  <footer><a class="brand" href="#home">HOPA<span>.</span></a><p>© <span id="year"></span> HOPA ELMASRY. <span data-ar="صُنع بشغف." data-en="BUILT WITH PURPOSE.">صُنع بشغف.</span></p><a href="#home" class="back-top">↑ TOP</a></footer>
+
+  <div class="music-widget">
+    <button id="musicToggle" type="button" aria-label="تشغيل الموسيقى">♫</button>
+    <span id="musicLabel" data-ar="تشغيل الموسيقى" data-en="MUSIC OFF">الموسيقى متوقفة</span>
+    <!-- الموسيقى المرفقة من الملف الذي أرسلته. التشغيل يبدأ بعد ضغط "ابدأ الاختبار" احتراماً لقيود المتصفح. -->
+    <audio id="siteMusic" src="music.mp3" loop preload="none"></audio>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
